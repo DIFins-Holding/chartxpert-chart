@@ -1,0 +1,57 @@
+{
+  "name": "@chartxpert/chart",
+  "version": "1.0.0",
+  "description": "Advanced charting library for ChartXpert AI - Superior to TradingView",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "chart",
+    "charting",
+    "trading",
+    "technical-analysis",
+    "candlestick",
+    "indicators",
+    "financial-charts",
+    "stock-charts",
+    "crypto-charts",
+    "chartxpert",
+    "ai-trading"
+  ],
+  "author": "ChartXpert AI",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-typescript": "^11.1.6",
+    "@types/jest": "^29.5.11",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.2.4",
+    "rollup": "^4.9.6",
+    "rollup-plugin-dts": "^6.1.0",
+    "ts-jest": "^29.1.1",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {},
+  "peerDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DIFins-Holding/chartxpert-chart"
+  },
+  "bugs": {
+    "url": "https://github.com/DIFins-Holding/chartxpert-chart/issues"
+  },
+  "homepage": "https://github.com/DIFins-Holding/chartxpert-chart#readme"
+}

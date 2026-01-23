@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartXpert AI - Basic Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            background: #1a1e3f;
+            padding: 15px 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 2px solid #2a2e5f;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        select, button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select {
+            background: #2a2e5f;
+            color: #fff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #chart-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats {
+            background: #1a1e3f;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 2px solid #2a2e5f;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .stat-value.up {
+            color: #00ff9f;
+        }
+
+        .stat-value.down {
+            color: #ff006e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 ChartXpert AI</h1>
+            <p>Advanced Charting Library - Superior to TradingView</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Chart Type:</label>
+                <select id="chartType">
+                    <option value="candlestick">Candlestick</option>
+                    <option value="line">Line</option>
+                    <option value="area">Area</option>
+                    <option value="heikin-ashi">Heikin-Ashi</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Theme:</label>
+                <select id="theme">
+                    <option value="Dark">Dark</option>
+                    <option value="Light">Light</option>
+                    <option value="Cyberpunk">Cyberpunk</option>
+                    <option value="Matrix">Matrix</option>
+                    <option value="Ocean">Ocean</option>
+                    <option value="Sunset">Sunset</option>
+                    <option value="Nord">Nord</option>
+                    <option value="Dracula">Dracula</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button id="addSMA">Add SMA(20)</button>
+                <button id="addEMA">Add EMA(50)</button>
+                <button id="addRSI">Add RSI(14)</button>
+                <button id="addBB">Add Bollinger Bands</button>
+            </div>
+
+            <div class="control-group">
+                <button id="clearIndicators">Clear Indicators</button>
+                <button id="resetZoom">Reset Zoom</button>
+            </div>
+        </div>
+
+        <div id="chart-container"></div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Symbol</div>
+                <div class="stat-value">BTC/USDT</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Price</div>
+                <div class="stat-value up" id="currentPrice">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">24h Change</div>
+                <div class="stat-value" id="change24h">+0.00%</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">24h High</div>
+                <div class="stat-value" id="high24h">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">24h Low</div>
+                <div class="stat-value" id="low24h">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Volume</div>
+                <div class="stat-value" id="volume24h">0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // In a real application, you would import from the built library
+        // import { ChartXpert, Themes } from '@chartxpert/chart';
+
+        // For this example, we'll simulate the library
+        console.log('ChartXpert AI - Example Page Loaded');
+        console.log('This is a demonstration page. In production, you would import the actual library.');
+
+        // Generate sample data
+        function generateSampleData(count = 200) {
+            const data = [];
+            let timestamp = Date.now() - count * 3600000; // Start from count hours ago
+            let price = 30000;
+
+            for (let i = 0; i < count; i++) {
+                const change = (Math.random() - 0.5) * 1000;
+                price += change;
+
+                const open = price;
+                const close = price + (Math.random() - 0.5) * 500;
+                const high = Math.max(open, close) + Math.random() * 200;
+                const low = Math.min(open, close) - Math.random() * 200;
+                const volume = Math.random() * 1000000;
+
+                data.push({
+                    timestamp,
+                    open,
+                    high,
+                    low,
+                    close,
+                    volume
+                });
+
+                timestamp += 3600000; // Add 1 hour
+            }
+
+            return data;
+        }
+
+        const sampleData = generateSampleData();
+
+        // Update stats
+        const lastCandle = sampleData[sampleData.length - 1];
+        const firstCandle = sampleData[0];
+        const change = ((lastCandle.close - firstCandle.close) / firstCandle.close) * 100;
+
+        document.getElementById('currentPrice').textContent = `$${lastCandle.close.toFixed(2)}`;
+        document.getElementById('change24h').textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+        document.getElementById('change24h').className = `stat-value ${change >= 0 ? 'up' : 'down'}`;
+
+        const high24h = Math.max(...sampleData.map(d => d.high));
+        const low24h = Math.min(...sampleData.map(d => d.low));
+        const volume24h = sampleData.reduce((sum, d) => sum + d.volume, 0);
+
+        document.getElementById('high24h').textContent = `$${high24h.toFixed(2)}`;
+        document.getElementById('low24h').textContent = `$${low24h.toFixed(2)}`;
+        document.getElementById('volume24h').textContent = (volume24h / 1000000).toFixed(2) + 'M';
+
+        console.log(`Generated ${sampleData.length} sample candles`);
+        console.log('Sample data:', sampleData.slice(0, 3));
+
+        // Event listeners for controls
+        document.getElementById('chartType').addEventListener('change', (e) => {
+            console.log('Chart type changed to:', e.target.value);
+        });
+
+        document.getElementById('theme').addEventListener('change', (e) => {
+            console.log('Theme changed to:', e.target.value);
+        });
+
+        document.getElementById('addSMA').addEventListener('click', () => {
+            console.log('Adding SMA(20) indicator');
+        });
+
+        document.getElementById('addEMA').addEventListener('click', () => {
+            console.log('Adding EMA(50) indicator');
+        });
+
+        document.getElementById('addRSI').addEventListener('click', () => {
+            console.log('Adding RSI(14) indicator');
+        });
+
+        document.getElementById('addBB').addEventListener('click', () => {
+            console.log('Adding Bollinger Bands indicator');
+        });
+
+        document.getElementById('clearIndicators').addEventListener('click', () => {
+            console.log('Clearing all indicators');
+        });
+
+        document.getElementById('resetZoom').addEventListener('click', () => {
+            console.log('Resetting zoom');
+        });
+
+        // Instructions for integration
+        console.log(`
+╔════════════════════════════════════════════════════════════╗
+║                  ChartXpert AI - Integration               ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  To integrate this library in your project:                ║
+║                                                            ║
+║  1. Build the library:                                     ║
+║     npm run build                                          ║
+║                                                            ║
+║  2. Import in your code:                                   ║
+║     import { ChartXpert, Themes } from '@chartxpert/chart' ║
+║                                                            ║
+║  3. Initialize:                                            ║
+║     const chart = new ChartXpert({                         ║
+║       container: document.getElementById('chart'),         ║
+║       chartType: 'candlestick',                           ║
+║       theme: Themes.Dark                                   ║
+║     });                                                    ║
+║                                                            ║
+║  4. Load data:                                             ║
+║     chart.setData(yourDataArray);                         ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>
