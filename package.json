@@ -9,8 +9,13 @@
     "build": "rollup -c",
     "dev": "rollup -c -w",
     "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "lint": "eslint src --ext .ts",
     "format": "prettier --write \"src/**/*.ts\"",
+    "serve": "npx http-server -p 8080 -o /test/demo.html",
+    "serve:standalone": "npx http-server -p 8080 -o /test/standalone.html",
+    "demo": "npm run build && npm run serve",
     "prepublishOnly": "npm run build"
   },
   "keywords": [

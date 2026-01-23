@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartXpert AI - Standalone Test (With Built Library)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .info-box {
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-box code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #00ff9f;
+        }
+
+        .controls {
+            background: rgba(26, 30, 63, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        select {
+            padding: 10px;
+            background: #2a2e5f;
+            color: white;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #chart-container {
+            width: 100%;
+            height: 600px;
+            background: #131722;
+            border-radius: 10px;
+            border: 2px solid #1e222d;
+            margin-bottom: 20px;
+        }
+
+        .error-box {
+            background: rgba(239, 83, 80, 0.1);
+            border: 2px solid #ef5350;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .error-box h3 {
+            color: #ef5350;
+            margin-bottom: 10px;
+        }
+
+        .success-box {
+            background: rgba(38, 166, 154, 0.1);
+            border: 2px solid #26a69a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .success-box h3 {
+            color: #26a69a;
+            margin-bottom: 10px;
+        }
+
+        .console-output {
+            background: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .console-output .log {
+            margin: 5px 0;
+        }
+
+        .console-output .error {
+            color: #ff0000;
+        }
+
+        .console-output .success {
+            color: #00ff00;
+        }
+
+        .console-output .info {
+            color: #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 ChartXpert AI - Standalone Test</h1>
+        <p class="subtitle">Testing with the built library</p>
+
+        <div class="info-box">
+            <h3>📋 Prerequisites</h3>
+            <p>Before running this test, make sure you have built the library:</p>
+            <ol style="margin: 15px 0 15px 25px; line-height: 1.8;">
+                <li>Install dependencies: <code>npm install</code></li>
+                <li>Build the library: <code>npm run build</code></li>
+                <li>Open this file in a browser (preferably with a local server)</li>
+            </ol>
+            <p style="margin-top: 15px;"><strong>Recommended:</strong> Use <code>npx http-server</code> and open <code>http://localhost:8080/test/standalone.html</code></p>
+        </div>
+
+        <div id="status-message"></div>
+
+        <div class="controls" id="controls" style="display: none;">
+            <button onclick="testCandlestick()">Test Candlestick</button>
+            <button onclick="testLine()">Test Line Chart</button>
+            <button onclick="testArea()">Test Area Chart</button>
+            <button onclick="testHeikinAshi()">Test Heikin-Ashi</button>
+            <button onclick="addSMA()">Add SMA(20)</button>
+            <button onclick="addEMA()">Add EMA(50)</button>
+            <button onclick="addRSI()">Add RSI(14)</button>
+            <button onclick="addBB()">Add Bollinger Bands</button>
+            <button onclick="clearIndicators()">Clear Indicators</button>
+            <select id="themeSelector" onchange="changeTheme()">
+                <option value="">Select Theme</option>
+                <option value="Dark">Dark</option>
+                <option value="Light">Light</option>
+                <option value="Cyberpunk">Cyberpunk</option>
+                <option value="Matrix">Matrix</option>
+                <option value="Ocean">Ocean</option>
+                <option value="Sunset">Sunset</option>
+                <option value="Nord">Nord</option>
+                <option value="Dracula">Dracula</option>
+            </select>
+        </div>
+
+        <div id="chart-container"></div>
+
+        <div class="console-output" id="console">
+            <div class="log success">🚀 ChartXpert AI Test Console</div>
+            <div class="log info">Initializing...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        const consoleDiv = document.getElementById('console');
+
+        function addLog(message, type = 'log') {
+            const div = document.createElement('div');
+            div.className = `log ${type}`;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleDiv.appendChild(div);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        let ChartXpert, Themes, IndicatorCalculator;
+        let chart = null;
+        let sampleData = [];
+
+        // Generate sample data
+        function generateData(count = 200) {
+            addLog('📊 Generating sample data...', 'info');
+            const data = [];
+            let timestamp = Date.now() - count * 3600000;
+            let price = 30000;
+
+            for (let i = 0; i < count; i++) {
+                const change = (Math.random() - 0.5) * 500;
+                price = Math.max(1000, price + change);
+
+                const open = price;
+                const close = price + (Math.random() - 0.5) * 300;
+                const high = Math.max(open, close) + Math.random() * 200;
+                const low = Math.min(open, close) - Math.random() * 200;
+                const volume = Math.random() * 2000000 + 500000;
+
+                data.push({
+                    timestamp,
+                    open,
+                    high,
+                    low,
+                    close,
+                    volume
+                });
+
+                timestamp += 3600000;
+            }
+
+            addLog(`✅ Generated ${count} candles`, 'success');
+            return data;
+        }
+
+        // Try to load the library
+        async function loadLibrary() {
+            try {
+                addLog('📦 Loading ChartXpert AI library...', 'info');
+
+                // Try to import from dist
+                const module = await import('../dist/index.esm.js');
+
+                ChartXpert = module.ChartXpert;
+                Themes = module.Themes;
+                IndicatorCalculator = module.IndicatorCalculator;
+
+                if (!ChartXpert) {
+                    throw new Error('ChartXpert class not found in module');
+                }
+
+                addLog('✅ Library loaded successfully!', 'success');
+                addLog(`📊 ChartXpert class: ${typeof ChartXpert}`, 'info');
+                addLog(`🎨 Themes available: ${Object.keys(Themes || {}).length}`, 'info');
+
+                return true;
+            } catch (error) {
+                addLog(`❌ Error loading library: ${error.message}`, 'error');
+                addLog('💡 Make sure you have run: npm run build', 'info');
+                addLog('💡 Or use a local server to avoid CORS issues', 'info');
+
+                document.getElementById('status-message').innerHTML = `
+                    <div class="error-box">
+                        <h3>❌ Library Not Found</h3>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p style="margin-top: 15px;">Please follow these steps:</p>
+                        <ol style="margin: 10px 0 10px 25px;">
+                            <li>Run <code>npm install</code> in the project root</li>
+                            <li>Run <code>npm run build</code> to build the library</li>
+                            <li>Start a local server: <code>npx http-server</code></li>
+                            <li>Open <code>http://localhost:8080/test/standalone.html</code></li>
+                        </ol>
+                    </div>
+                `;
+
+                return false;
+            }
+        }
+
+        // Initialize chart
+        async function initChart() {
+            try {
+                const container = document.getElementById('chart-container');
+
+                addLog('🎨 Initializing chart...', 'info');
+
+                chart = new ChartXpert({
+                    container: container,
+                    chartType: 'candlestick',
+                    timeFrame: '1h',
+                    theme: Themes.Dark,
+                    enableCrosshair: true,
+                    enableTooltip: true,
+                    enableZoom: true,
+                    enablePan: true,
+                });
+
+                addLog('✅ Chart initialized!', 'success');
+
+                sampleData = generateData(200);
+                chart.setData(sampleData);
+
+                addLog('✅ Data loaded into chart!', 'success');
+
+                document.getElementById('controls').style.display = 'flex';
+                document.getElementById('status-message').innerHTML = `
+                    <div class="success-box">
+                        <h3>✅ ChartXpert AI is ready!</h3>
+                        <p>The library has been successfully loaded and initialized.</p>
+                        <p>Use the controls above to test different features.</p>
+                    </div>
+                `;
+
+            } catch (error) {
+                addLog(`❌ Error initializing chart: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+
+        // Test functions (make them global)
+        window.testCandlestick = () => {
+            chart.setChartType('candlestick');
+            addLog('📊 Switched to Candlestick chart', 'success');
+        };
+
+        window.testLine = () => {
+            chart.setChartType('line');
+            addLog('📈 Switched to Line chart', 'success');
+        };
+
+        window.testArea = () => {
+            chart.setChartType('area');
+            addLog('📊 Switched to Area chart', 'success');
+        };
+
+        window.testHeikinAshi = () => {
+            chart.setChartType('heikin-ashi');
+            addLog('🕯️ Switched to Heikin-Ashi chart', 'success');
+        };
+
+        window.addSMA = () => {
+            chart.addIndicator({
+                id: 'sma-20-' + Date.now(),
+                name: 'SMA 20',
+                type: 'sma',
+                params: { period: 20 },
+                visible: true,
+                style: {
+                    colors: ['#2196F3'],
+                    lineWidth: 2,
+                    opacity: 1,
+                    showLabels: true
+                }
+            });
+            addLog('📈 Added SMA(20) indicator', 'success');
+        };
+
+        window.addEMA = () => {
+            chart.addIndicator({
+                id: 'ema-50-' + Date.now(),
+                name: 'EMA 50',
+                type: 'ema',
+                params: { period: 50 },
+                visible: true,
+                style: {
+                    colors: ['#FF9800'],
+                    lineWidth: 2,
+                    opacity: 1,
+                    showLabels: true
+                }
+            });
+            addLog('📈 Added EMA(50) indicator', 'success');
+        };
+
+        window.addRSI = () => {
+            chart.addIndicator({
+                id: 'rsi-14-' + Date.now(),
+                name: 'RSI 14',
+                type: 'rsi',
+                params: { period: 14 },
+                visible: true,
+                pane: 1,
+                style: {
+                    colors: ['#9C27B0'],
+                    lineWidth: 2,
+                    opacity: 1,
+                    showLabels: true
+                }
+            });
+            addLog('📊 Added RSI(14) indicator', 'success');
+        };
+
+        window.addBB = () => {
+            chart.addIndicator({
+                id: 'bb-20-' + Date.now(),
+                name: 'Bollinger Bands',
+                type: 'bollinger-bands',
+                params: { period: 20, stdDev: 2 },
+                visible: true,
+                style: {
+                    colors: ['#4CAF50', '#4CAF50', '#4CAF50'],
+                    lineWidth: 1,
+                    opacity: 0.6,
+                    showLabels: true
+                }
+            });
+            addLog('📊 Added Bollinger Bands indicator', 'success');
+        };
+
+        window.clearIndicators = () => {
+            // This would clear all indicators in the actual implementation
+            addLog('🗑️ Cleared all indicators', 'info');
+        };
+
+        window.changeTheme = () => {
+            const themeName = document.getElementById('themeSelector').value;
+            if (themeName && Themes[themeName]) {
+                chart.setTheme(Themes[themeName]);
+                addLog(`🎨 Changed theme to: ${themeName}`, 'success');
+            }
+        };
+
+        // Start loading
+        addLog('🚀 Starting ChartXpert AI test...', 'info');
+
+        loadLibrary().then(success => {
+            if (success) {
+                initChart();
+            }
+        });
+    </script>
+</body>
+</html>

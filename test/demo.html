@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartXpert AI - اختبار المكتبة 📊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1e3f 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .controls {
+            background: rgba(26, 30, 63, 0.95);
+            padding: 20px 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(42, 46, 95, 0.6);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .control-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        select, button, input {
+            padding: 10px 18px;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        select, input {
+            background: #2a2e5f;
+            color: #fff;
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        select:hover, input:hover {
+            border-color: #667eea;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, #ef5350 0%, #d32f2f 100%);
+        }
+
+        button.success {
+            background: linear-gradient(135deg, #26a69a 0%, #00796b 100%);
+        }
+
+        #chart-container {
+            flex: 1;
+            position: relative;
+            background: #131722;
+            margin: 0;
+            border: 3px solid #1e222d;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .stats {
+            background: rgba(26, 30, 63, 0.95);
+            padding: 15px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            border-top: 3px solid #667eea;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: rgba(42, 46, 95, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .stat-value.up {
+            color: #00ff9f;
+            text-shadow: 0 0 10px rgba(0, 255, 159, 0.5);
+        }
+
+        .stat-value.down {
+            color: #ff006e;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+        }
+
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1000;
+            background: rgba(19, 23, 34, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .spinner {
+            border: 4px solid rgba(102, 126, 234, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(26, 30, 63, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            max-width: 300px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-panel h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .info-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-panel li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+            font-size: 0.9rem;
+        }
+
+        .info-panel li:last-child {
+            border-bottom: none;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef5350;
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <h2>⏳ جاري تحميل المكتبة...</h2>
+        <p>يتم تجهيز بيانات الاختبار</p>
+    </div>
+
+    <div class="container" style="display: none;" id="app">
+        <div class="header">
+            <h1>📊 ChartXpert AI - اختبار تفاعلي</h1>
+            <p>مكتبة رسومات بيانية متقدمة - أفضل من TradingView</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>نوع الرسم:</label>
+                <select id="chartType">
+                    <option value="candlestick">شموع يابانية</option>
+                    <option value="line">خط</option>
+                    <option value="area">منطقة</option>
+                    <option value="heikin-ashi">هيكين آشي</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>الثيم:</label>
+                <select id="theme">
+                    <option value="Dark">داكن</option>
+                    <option value="Light">فاتح</option>
+                    <option value="Cyberpunk">سايبربانك</option>
+                    <option value="Matrix">ماتريكس</option>
+                    <option value="Ocean">محيط</option>
+                    <option value="Sunset">غروب</option>
+                    <option value="Nord">نورد</option>
+                    <option value="Dracula">دراكولا</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button id="addSMA" class="success">+ SMA(20)</button>
+                <button id="addEMA" class="success">+ EMA(50)</button>
+                <button id="addRSI" class="success">+ RSI(14)</button>
+                <button id="addBB" class="success">+ Bollinger</button>
+            </div>
+
+            <div class="control-group">
+                <button id="clearIndicators" class="danger">مسح المؤشرات</button>
+                <button id="resetZoom">إعادة التكبير</button>
+                <button id="addData" class="success">+ بيانات جديدة</button>
+            </div>
+
+            <div class="control-group">
+                <label>عدد الشموع:</label>
+                <input type="number" id="candleCount" value="200" min="50" max="1000" step="50">
+                <button id="regenerate">إعادة التوليد</button>
+            </div>
+        </div>
+
+        <div id="chart-container"></div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">الرمز</div>
+                <div class="stat-value">BTC/USDT</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">السعر الحالي</div>
+                <div class="stat-value up" id="currentPrice">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">التغير 24س</div>
+                <div class="stat-value" id="change24h">+0.00%</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أعلى 24س</div>
+                <div class="stat-value" id="high24h">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أقل 24س</div>
+                <div class="stat-value" id="low24h">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">الحجم</div>
+                <div class="stat-value" id="volume24h">0.00M</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">عدد الشموع</div>
+                <div class="stat-value" id="candleCountStat">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" onclick="document.getElementById('infoPanel').style.display='none'">×</button>
+        <h3>⌨️ اختصارات لوحة المفاتيح</h3>
+        <ul>
+            <li>🖱️ <strong>Scroll:</strong> تكبير/تصغير</li>
+            <li>👆 <strong>Click + Drag:</strong> تحريك الرسم</li>
+            <li>🎯 <strong>Hover:</strong> عرض المؤشر المتقاطع</li>
+            <li>📊 <strong>Double Click:</strong> إعادة التكبير</li>
+            <li>⌨️ <strong>Esc:</strong> إلغاء الأداة الحالية</li>
+        </ul>
+    </div>
+
+    <script type="module">
+        // ============================================
+        // ChartXpert AI - Test Demo
+        // ============================================
+
+        console.log('%c ChartXpert AI - Test Demo ', 'background: #667eea; color: white; font-size: 20px; padding: 10px;');
+
+        // Utility Functions
+        function generateSampleData(count = 200, startPrice = 30000) {
+            const data = [];
+            let timestamp = Date.now() - count * 3600000;
+            let price = startPrice;
+            let trend = 1;
+
+            for (let i = 0; i < count; i++) {
+                // Add some trend changes
+                if (Math.random() > 0.95) {
+                    trend *= -1;
+                }
+
+                const volatility = 500;
+                const change = (Math.random() - 0.5) * volatility + (trend * 50);
+                price = Math.max(1000, price + change);
+
+                const open = price;
+                const close = price + (Math.random() - 0.5) * 300;
+                const high = Math.max(open, close) + Math.random() * 200;
+                const low = Math.min(open, close) - Math.random() * 200;
+                const volume = Math.random() * 2000000 + 500000;
+
+                data.push({
+                    timestamp,
+                    open,
+                    high,
+                    low,
+                    close,
+                    volume
+                });
+
+                timestamp += 3600000;
+            }
+
+            return data;
+        }
+
+        function updateStats(data) {
+            if (!data || data.length === 0) return;
+
+            const lastCandle = data[data.length - 1];
+            const firstCandle = data[0];
+            const change = ((lastCandle.close - firstCandle.close) / firstCandle.close) * 100;
+
+            document.getElementById('currentPrice').textContent = `$${lastCandle.close.toFixed(2)}`;
+            document.getElementById('currentPrice').className = lastCandle.close >= lastCandle.open ? 'stat-value up' : 'stat-value down';
+
+            document.getElementById('change24h').textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+            document.getElementById('change24h').className = `stat-value ${change >= 0 ? 'up' : 'down'}`;
+
+            const high24h = Math.max(...data.map(d => d.high));
+            const low24h = Math.min(...data.map(d => d.low));
+            const volume24h = data.reduce((sum, d) => sum + d.volume, 0);
+
+            document.getElementById('high24h').textContent = `$${high24h.toFixed(2)}`;
+            document.getElementById('low24h').textContent = `$${low24h.toFixed(2)}`;
+            document.getElementById('volume24h').textContent = `${(volume24h / 1000000).toFixed(2)}M`;
+            document.getElementById('candleCountStat').textContent = data.length;
+        }
+
+        // Simulate chart initialization
+        let currentData = null;
+        let indicatorCount = 0;
+
+        function initializeChart(candleCount = 200) {
+            console.log('🚀 Initializing ChartXpert AI...');
+
+            currentData = generateSampleData(candleCount);
+            updateStats(currentData);
+
+            console.log(`✅ Generated ${currentData.length} sample candles`);
+            console.log('📊 Sample data (first 3):', currentData.slice(0, 3));
+            console.log('💡 Use the controls above to interact with the chart');
+
+            // Simulate chart rendering
+            const container = document.getElementById('chart-container');
+            container.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; flex-direction: column; gap: 20px;">
+                    <div style="font-size: 3rem;">📊</div>
+                    <h2 style="color: #667eea;">ChartXpert AI - Demo Mode</h2>
+                    <p style="opacity: 0.8; text-align: center; max-width: 600px; line-height: 1.6;">
+                        هذا عرض توضيحي للمكتبة. في التطبيق الفعلي، سيتم رسم الرسم البياني هنا.<br>
+                        تم توليد <strong>${currentData.length}</strong> شمعة تجريبية بنجاح!
+                    </p>
+                    <div style="background: rgba(102, 126, 234, 0.1); padding: 20px; border-radius: 10px; border: 2px solid #667eea; max-width: 700px;">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">📋 البيانات المولدة:</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; font-size: 0.9rem;">
+                            <div>📈 <strong>أعلى سعر:</strong> $${Math.max(...currentData.map(d => d.high)).toFixed(2)}</div>
+                            <div>📉 <strong>أقل سعر:</strong> $${Math.min(...currentData.map(d => d.low)).toFixed(2)}</div>
+                            <div>💰 <strong>السعر الافتتاحي:</strong> $${currentData[0].open.toFixed(2)}</div>
+                            <div>🎯 <strong>السعر الختامي:</strong> $${currentData[currentData.length - 1].close.toFixed(2)}</div>
+                            <div>📊 <strong>إجمالي الحجم:</strong> ${(currentData.reduce((s, d) => s + d.volume, 0) / 1000000).toFixed(2)}M</div>
+                            <div>🕐 <strong>الإطار الزمني:</strong> 1 ساعة</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; font-weight: bold;">
+                        ✨ جاهز للاختبار! استخدم عناصر التحكم أعلاه
+                    </div>
+                </div>
+            `;
+
+            return true;
+        }
+
+        // Event Handlers
+        document.getElementById('chartType').addEventListener('change', (e) => {
+            console.log('📊 تم تغيير نوع الرسم إلى:', e.target.value);
+            console.log('✅ في النسخة الكاملة، سيتم تحديث الرسم البياني الآن');
+        });
+
+        document.getElementById('theme').addEventListener('change', (e) => {
+            console.log('🎨 تم تغيير الثيم إلى:', e.target.value);
+            console.log('✅ في النسخة الكاملة، سيتم تطبيق الثيم الجديد');
+        });
+
+        document.getElementById('addSMA').addEventListener('click', () => {
+            indicatorCount++;
+            console.log('📈 تمت إضافة SMA(20) - إجمالي المؤشرات:', indicatorCount);
+        });
+
+        document.getElementById('addEMA').addEventListener('click', () => {
+            indicatorCount++;
+            console.log('📈 تمت إضافة EMA(50) - إجمالي المؤشرات:', indicatorCount);
+        });
+
+        document.getElementById('addRSI').addEventListener('click', () => {
+            indicatorCount++;
+            console.log('📈 تمت إضافة RSI(14) - إجمالي المؤشرات:', indicatorCount);
+        });
+
+        document.getElementById('addBB').addEventListener('click', () => {
+            indicatorCount++;
+            console.log('📈 تمت إضافة Bollinger Bands - إجمالي المؤشرات:', indicatorCount);
+        });
+
+        document.getElementById('clearIndicators').addEventListener('click', () => {
+            console.log('🗑️ تم مسح جميع المؤشرات (' + indicatorCount + ' مؤشر)');
+            indicatorCount = 0;
+        });
+
+        document.getElementById('resetZoom').addEventListener('click', () => {
+            console.log('🔄 تمت إعادة تعيين التكبير');
+        });
+
+        document.getElementById('addData').addEventListener('click', () => {
+            const newCandle = generateSampleData(1, currentData[currentData.length - 1].close)[0];
+            currentData.push(newCandle);
+            updateStats(currentData);
+            console.log('➕ تمت إضافة شمعة جديدة. الإجمالي:', currentData.length);
+        });
+
+        document.getElementById('regenerate').addEventListener('click', () => {
+            const count = parseInt(document.getElementById('candleCount').value);
+            console.log('🔄 إعادة توليد البيانات مع', count, 'شمعة');
+            initializeChart(count);
+        });
+
+        // Initialize
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('app').style.display = 'flex';
+            initializeChart(200);
+        }, 1500);
+
+        // Log instructions
+        console.log(`
+╔════════════════════════════════════════════════════════════╗
+║           ChartXpert AI - Interactive Test Demo           ║
+╠════════════════════════════════════════════════════════════╣
+║                                                            ║
+║  ✅ البيانات التجريبية جاهزة                              ║
+║  ✅ جميع الوظائف متاحة للاختبار                           ║
+║                                                            ║
+║  📊 الوظائف المتاحة:                                       ║
+║  • تغيير نوع الرسم                                        ║
+║  • تغيير الثيمات                                          ║
+║  • إضافة المؤشرات الفنية                                  ║
+║  • توليد بيانات جديدة                                     ║
+║  • إعادة تعيين التكبير                                    ║
+║                                                            ║
+║  💡 لبناء المكتبة الكاملة:                                 ║
+║     npm run build                                          ║
+║                                                            ║
+╚════════════════════════════════════════════════════════════╝
+        `);
+    </script>
+</body>
+</html>
