@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartXpert AI - Advanced Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        :root {
+            /* Default Dark Theme */
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1e3f;
+            --bg-tertiary: #2a2e5f;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1ec;
+            --accent-primary: #667eea;
+            --accent-secondary: #764ba2;
+            --up-color: #26a69a;
+            --down-color: #ef5350;
+            --grid-color: #2a2e2a;
+            --border-color: #1e222d;
+        }
+
+        /* Professional Themes */
+        .theme-dark {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1e3f;
+            --bg-tertiary: #2a2e5f;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1ec;
+            --up-color: #26a69a;
+            --down-color: #ef5350;
+            --grid-color: #2a2e2a;
+        }
+
+        .theme-light {
+            --bg-primary: #f5f7fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e8ecf1;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --up-color: #27ae60;
+            --down-color: #e74c3c;
+            --grid-color: #ecf0f1;
+        }
+
+        .theme-cyberpunk {
+            --bg-primary: #0d0221;
+            --bg-secondary: #1b0a3d;
+            --bg-tertiary: #2d1852;
+            --text-primary: #00ffff;
+            --text-secondary: #ff00ff;
+            --up-color: #00ff9f;
+            --down-color: #ff006e;
+            --grid-color: #2d1852;
+        }
+
+        .theme-matrix {
+            --bg-primary: #000000;
+            --bg-secondary: #001100;
+            --bg-tertiary: #003300;
+            --text-primary: #00ff00;
+            --text-secondary: #00cc00;
+            --up-color: #00ff00;
+            --down-color: #ff0000;
+            --grid-color: #003300;
+        }
+
+        .theme-ocean {
+            --bg-primary: #001f3f;
+            --bg-secondary: #003366;
+            --bg-tertiary: #004d7a;
+            --text-primary: #ffffff;
+            --text-secondary: #7fdbff;
+            --up-color: #39cccc;
+            --down-color: #ff6b6b;
+            --grid-color: #003366;
+        }
+
+        .theme-sunset {
+            --bg-primary: #1a0a2e;
+            --bg-secondary: #2e1437;
+            --bg-tertiary: #451952;
+            --text-primary: #fff5e1;
+            --text-secondary: #ffb88c;
+            --up-color: #ff6b9d;
+            --down-color: #c73e1d;
+            --grid-color: #2e1437;
+        }
+
+        .theme-nord {
+            --bg-primary: #2e3440;
+            --bg-secondary: #3b4252;
+            --bg-tertiary: #434c5e;
+            --text-primary: #eceff4;
+            --text-secondary: #d8dee9;
+            --up-color: #a3be8c;
+            --down-color: #bf616a;
+            --grid-color: #3b4252;
+        }
+
+        .theme-dracula {
+            --bg-primary: #282a36;
+            --bg-secondary: #44475a;
+            --bg-tertiary: #6272a4;
+            --text-primary: #f8f8f2;
+            --text-secondary: #bd93f9;
+            --up-color: #50fa7b;
+            --down-color: #ff5555;
+            --grid-color: #44475a;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .container.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--bg-secondary);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--accent-primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent-primary);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Controls */
+        .controls {
+            background: var(--bg-secondary);
+            padding: 12px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-tertiary);
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .control-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        select, button, input {
+            padding: 6px 12px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            font-weight: 600;
+            border: none;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button.success {
+            background: linear-gradient(135deg, var(--up-color) 0%, #00796b 100%);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, var(--down-color) 0%, #d32f2f 100%);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        /* Chart Area */
+        .chart-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #chart-container {
+            flex: 1;
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Side Panel */
+        .side-panel {
+            width: 300px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .side-panel.collapsed {
+            width: 0;
+            padding: 0;
+            border: none;
+        }
+
+        .panel-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 2px solid var(--accent-primary);
+        }
+
+        .panel-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .panel-tab.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .panel-content {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        /* Theme Editor */
+        .theme-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .color-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .color-input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .color-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 35px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+        }
+
+        /* Alerts List */
+        .alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alert-item {
+            background: var(--bg-tertiary);
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .alert-item.triggered {
+            border-left-color: var(--up-color);
+            animation: pulse-alert 1s infinite;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--bg-secondary);
+            padding: 12px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            border-top: 2px solid var(--accent-primary);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .stat-value.up {
+            color: var(--up-color);
+        }
+
+        .stat-value.down {
+            color: var(--down-color);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 6px 12px;
+            background: rgba(0, 255, 159, 0.2);
+            border: 2px solid #00ff9f;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #00ff9f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff9f;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .side-panel {
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                z-index: 100;
+            }
+
+            .controls {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    <div class="container" id="mainContainer">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="logo">
+                <span class="logo-text">ChartXpert AI Pro</span>
+            </div>
+            <div class="top-actions">
+                <button class="icon-btn" onclick="toggleFullscreen()" title="ملء الشاشة">⛶ ملء الشاشة</button>
+                <button class="icon-btn" onclick="togglePanel()" title="إخفاء/إظهار اللوحة">☰ اللوحة</button>
+                <button class="icon-btn" onclick="saveSettings()" title="حفظ الإعدادات">💾 حفظ</button>
+                <button class="icon-btn" onclick="loadSettings()" title="تحميل الإعدادات">📂 تحميل</button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <!-- Timeframe -->
+            <div class="control-group">
+                <label>الإطار الزمني:</label>
+                <select id="timeframe" onchange="changeTimeframe()">
+                    <option value="1m">1 دقيقة</option>
+                    <option value="5m">5 دقائق</option>
+                    <option value="15m">15 دقيقة</option>
+                    <option value="1h" selected>1 ساعة</option>
+                    <option value="4h">4 ساعات</option>
+                    <option value="1d">1 يوم</option>
+                    <option value="1w">1 أسبوع</option>
+                </select>
+            </div>
+
+            <!-- Chart Type -->
+            <div class="control-group">
+                <label>نوع الرسم:</label>
+                <select id="chartType" onchange="changeChartType()">
+                    <option value="candlestick">شموع</option>
+                    <option value="line">خط</option>
+                    <option value="area">منطقة</option>
+                </select>
+            </div>
+
+            <!-- Symbol -->
+            <div class="control-group">
+                <label>الرمز:</label>
+                <select id="symbol" onchange="changeSymbol()">
+                    <option value="BTCUSDT">BTC/USDT</option>
+                    <option value="ETHUSDT">ETH/USDT</option>
+                    <option value="BNBUSDT">BNB/USDT</option>
+                    <option value="ADAUSDT">ADA/USDT</option>
+                </select>
+            </div>
+
+            <!-- Actions -->
+            <div class="control-group">
+                <button class="success" onclick="addNewCandle()">+ شمعة</button>
+                <button onclick="regenerateData()">🔄 توليد</button>
+                <button class="danger" onclick="clearChart()">🗑️ مسح</button>
+            </div>
+
+            <!-- Replay Mode -->
+            <div class="control-group">
+                <button onclick="toggleReplay()" id="replayBtn">▶️ Replay</button>
+                <label>
+                    <input type="checkbox" id="autoUpdate" onchange="toggleAutoUpdate()">
+                    تلقائي
+                </label>
+            </div>
+
+            <!-- Candle Count -->
+            <div class="control-group">
+                <label>الشموع:</label>
+                <input type="number" id="candleCount" value="100" min="10" max="1000" step="10" style="width: 80px;">
+                <button onclick="updateCandleCount()">✓</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chart Area -->
+            <div class="chart-area">
+                <div id="chart-container">
+                    <canvas id="chart"></canvas>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span id="statusText">مباشر</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="side-panel" id="sidePanel">
+                <div class="panel-tabs">
+                    <div class="panel-tab active" onclick="switchTab('themes')">الثيمات</div>
+                    <div class="panel-tab" onclick="switchTab('alerts')">التنبيهات</div>
+                    <div class="panel-tab" onclick="switchTab('settings')">الإعدادات</div>
+                </div>
+
+                <div class="panel-content" id="panelContent">
+                    <!-- Themes Panel -->
+                    <div id="themesPanel" class="theme-editor">
+                        <h3>الثيمات الجاهزة</h3>
+                        <select onchange="applyTheme(this.value)" id="themeSelector">
+                            <option value="dark">داكن</option>
+                            <option value="light">فاتح</option>
+                            <option value="cyberpunk">سايبربانك</option>
+                            <option value="matrix">ماتريكس</option>
+                            <option value="ocean">محيط</option>
+                            <option value="sunset">غروب</option>
+                            <option value="nord">نورد</option>
+                            <option value="dracula">دراكولا</option>
+                        </select>
+
+                        <h3 style="margin-top: 20px;">محرر الثيمات</h3>
+
+                        <div class="color-input-group">
+                            <label>لون الخلفية الأساسي</label>
+                            <div class="color-input">
+                                <input type="color" id="bgPrimary" value="#0a0e27" onchange="updateCustomTheme()">
+                                <input type="text" id="bgPrimaryText" value="#0a0e27">
+                            </div>
+                        </div>
+
+                        <div class="color-input-group">
+                            <label>الشموع الصاعدة</label>
+                            <div class="color-input">
+                                <input type="color" id="upColor" value="#26a69a" onchange="updateCustomTheme()">
+                                <input type="text" id="upColorText" value="#26a69a">
+                            </div>
+                        </div>
+
+                        <div class="color-input-group">
+                            <label>الشموع الهابطة</label>
+                            <div class="color-input">
+                                <input type="color" id="downColor" value="#ef5350" onchange="updateCustomTheme()">
+                                <input type="text" id="downColorText" value="#ef5350">
+                            </div>
+                        </div>
+
+                        <button onclick="saveCustomTheme()" style="margin-top: 10px;">💾 حفظ الثيم المخصص</button>
+                    </div>
+
+                    <!-- Alerts Panel -->
+                    <div id="alertsPanel" style="display: none;">
+                        <h3>إضافة تنبيه جديد</h3>
+                        <div class="color-input-group">
+                            <label>السعر</label>
+                            <input type="number" id="alertPrice" placeholder="مثال: 35000">
+                        </div>
+                        <div class="color-input-group">
+                            <label>النوع</label>
+                            <select id="alertType">
+                                <option value="above">أعلى من</option>
+                                <option value="below">أقل من</option>
+                            </select>
+                        </div>
+                        <button onclick="addAlert()" class="success">+ إضافة تنبيه</button>
+
+                        <h3 style="margin-top: 20px;">التنبيهات النشطة</h3>
+                        <div class="alerts-list" id="alertsList">
+                            <!-- Alerts will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Settings Panel -->
+                    <div id="settingsPanel" style="display: none;">
+                        <h3>الإعدادات العامة</h3>
+
+                        <div class="color-input-group">
+                            <label>
+                                <input type="checkbox" id="showGrid" checked onchange="updateSettings()">
+                                إظهار الشبكة
+                            </label>
+                        </div>
+
+                        <div class="color-input-group">
+                            <label>
+                                <input type="checkbox" id="showVolume" checked onchange="updateSettings()">
+                                إظهار الحجم
+                            </label>
+                        </div>
+
+                        <div class="color-input-group">
+                            <label>
+                                <input type="checkbox" id="smoothRendering" checked onchange="updateSettings()">
+                                رسم محسّن (أبطأ لكن أجمل)
+                            </label>
+                        </div>
+
+                        <div class="color-input-group">
+                            <label>عدد الشموع المعروضة</label>
+                            <input type="range" id="visibleCandles" min="20" max="500" value="100" onchange="updateSettings()">
+                            <span id="visibleCandlesValue">100</span>
+                        </div>
+
+                        <button onclick="resetSettings()" class="danger" style="margin-top: 20px;">إعادة تعيين</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">الرمز</div>
+                <div class="stat-value" id="symbolStat">BTC/USDT</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">السعر</div>
+                <div class="stat-value up" id="currentPrice">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">التغير</div>
+                <div class="stat-value" id="change">+0.00%</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أعلى</div>
+                <div class="stat-value" id="high">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أقل</div>
+                <div class="stat-value" id="low">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">الحجم</div>
+                <div class="stat-value" id="volume">0.00M</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">الإطار</div>
+                <div class="stat-value" id="timeframeStat">1h</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">الشموع</div>
+                <div class="stat-value" id="candleCountStat">0</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ChartXpert AI - Advanced Edition
+        // ============================================
+
+        console.log('%c ChartXpert AI Pro - Advanced Edition ', 'background: #667eea; color: white; font-size: 20px; padding: 10px;');
+
+        const canvas = document.getElementById('chart');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        let data = [];
+        let allData = []; // For lazy loading
+        let chartType = 'candlestick';
+        let currentTheme = 'dark';
+        let colorScheme = {
+            up: '#26a69a',
+            down: '#ef5350'
+        };
+        let autoUpdateInterval = null;
+        let replayInterval = null;
+        let replayMode = false;
+        let replayIndex = 0;
+        let alerts = [];
+        let settings = {
+            showGrid: true,
+            showVolume: true,
+            smoothRendering: true,
+            visibleCandles: 100
+        };
+
+        // Initialize
+        function init() {
+            resizeCanvas();
+            loadSettings();
+            generateData(100);
+            window.addEventListener('resize', resizeCanvas);
+            checkAlerts();
+            setInterval(checkAlerts, 1000);
+        }
+
+        // Canvas Management
+        function resizeCanvas() {
+            const container = document.getElementById('chart-container');
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            drawChart();
+        }
+
+        // Data Generation (Optimized)
+        function generateData(count = 100, symbol = 'BTCUSDT') {
+            const basePrice = symbol === 'BTCUSDT' ? 35000 :
+                            symbol === 'ETHUSDT' ? 2000 :
+                            symbol === 'BNBUSDT' ? 300 : 0.5;
+
+            data = [];
+            allData = [];
+            let timestamp = Date.now() - count * 3600000;
+            let price = basePrice + (Math.random() - 0.5) * basePrice * 0.1;
+
+            for (let i = 0; i < count; i++) {
+                const change = (Math.random() - 0.5) * basePrice * 0.02;
+                price = Math.max(basePrice * 0.5, Math.min(basePrice * 1.5, price + change));
+
+                const open = price;
+                const close = price + (Math.random() - 0.5) * basePrice * 0.01;
+                const high = Math.max(open, close) + Math.random() * basePrice * 0.005;
+                const low = Math.min(open, close) - Math.random() * basePrice * 0.005;
+                const volume = Math.random() * 2000000 + 500000;
+
+                const candle = { timestamp, open, high, low, close, volume };
+                data.push(candle);
+                allData.push(candle);
+                timestamp += 3600000;
+            }
+
+            updateStats();
+            drawChart();
+        }
+
+        // Drawing (Performance Optimized)
+        function drawChart() {
+            if (data.length === 0) return;
+
+            // Clear with background color
+            const root = document.documentElement;
+            const bgColor = getComputedStyle(root).getPropertyValue('--bg-secondary').trim();
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const padding = 60;
+            const chartWidth = canvas.width - padding * 2;
+            const chartHeight = canvas.height - padding * 2;
+
+            // Get visible data based on settings
+            const visibleCount = Math.min(settings.visibleCandles, data.length);
+            const visibleData = data.slice(-visibleCount);
+
+            const prices = visibleData.flatMap(d => [d.high, d.low]);
+            const minPrice = Math.min(...prices);
+            const maxPrice = Math.max(...prices);
+            const priceRange = maxPrice - minPrice;
+
+            // Draw grid
+            if (settings.showGrid) {
+                drawGrid(padding, chartWidth, chartHeight, minPrice, maxPrice, priceRange);
+            }
+
+            // Draw based on type
+            if (chartType === 'candlestick') {
+                drawCandlesticks(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange);
+            } else if (chartType === 'line') {
+                drawLine(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange);
+            } else if (chartType === 'area') {
+                drawArea(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange);
+            }
+
+            // Draw volume
+            if (settings.showVolume) {
+                drawVolume(visibleData, padding, chartWidth, chartHeight);
+            }
+        }
+
+        function drawGrid(padding, chartWidth, chartHeight, minPrice, maxPrice, priceRange) {
+            const gridColor = getComputedStyle(document.documentElement).getPropertyValue('--grid-color').trim();
+            const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
+
+            ctx.strokeStyle = gridColor;
+            ctx.fillStyle = textColor;
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(canvas.width - padding, y);
+                ctx.stroke();
+
+                const price = maxPrice - (priceRange / 5) * i;
+                ctx.font = '11px Arial';
+                ctx.textAlign = 'right';
+                ctx.fillText(`$${price.toFixed(2)}`, padding - 10, y + 4);
+            }
+        }
+
+        function drawCandlesticks(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange) {
+            const candleWidth = Math.max(2, chartWidth / visibleData.length * 0.7);
+            const spacing = chartWidth / visibleData.length;
+
+            visibleData.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const isUp = candle.close >= candle.open;
+
+                const openY = padding + chartHeight - ((candle.open - minPrice) / priceRange) * chartHeight;
+                const closeY = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+                const highY = padding + chartHeight - ((candle.high - minPrice) / priceRange) * chartHeight;
+                const lowY = padding + chartHeight - ((candle.low - minPrice) / priceRange) * chartHeight;
+
+                const color = isUp ? colorScheme.up : colorScheme.down;
+
+                // Wick
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, highY);
+                ctx.lineTo(x, lowY);
+                ctx.stroke();
+
+                // Body
+                const bodyTop = Math.min(openY, closeY);
+                const bodyHeight = Math.abs(closeY - openY) || 1;
+
+                ctx.fillStyle = color;
+                ctx.fillRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+
+                if (settings.smoothRendering) {
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+                }
+            });
+        }
+
+        function drawLine(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange) {
+            const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            const spacing = chartWidth / visibleData.length;
+
+            visibleData.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+        }
+
+        function drawArea(visibleData, padding, chartWidth, chartHeight, minPrice, priceRange) {
+            const spacing = chartWidth / visibleData.length;
+
+            const gradient = ctx.createLinearGradient(0, padding, 0, padding + chartHeight);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.6)');
+            gradient.addColorStop(1, 'rgba(102, 126, 234, 0.0)');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding + chartHeight);
+
+            visibleData.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+                ctx.lineTo(x, y);
+            });
+
+            const lastX = padding + (visibleData.length - 1) * spacing + spacing / 2;
+            ctx.lineTo(lastX, padding + chartHeight);
+            ctx.closePath();
+            ctx.fill();
+
+            // Line on top
+            const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            visibleData.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+
+            ctx.stroke();
+        }
+
+        function drawVolume(visibleData, padding, chartWidth, chartHeight) {
+            const spacing = chartWidth / visibleData.length;
+            const maxVolume = Math.max(...visibleData.map(d => d.volume));
+            const volumeHeight = chartHeight * 0.2;
+
+            visibleData.forEach((candle, i) => {
+                const x = padding + i * spacing;
+                const height = (candle.volume / maxVolume) * volumeHeight;
+                const y = padding + chartHeight - height;
+
+                const isUp = candle.close >= candle.open;
+                ctx.fillStyle = isUp ?
+                    colorScheme.up + '40' :
+                    colorScheme.down + '40';
+
+                ctx.fillRect(x, y, spacing * 0.7, height);
+            });
+        }
+
+        // Stats Update
+        function updateStats() {
+            if (data.length === 0) return;
+
+            const last = data[data.length - 1];
+            const first = data[0];
+            const change = ((last.close - first.close) / first.close) * 100;
+
+            document.getElementById('currentPrice').textContent = `$${last.close.toFixed(2)}`;
+            document.getElementById('currentPrice').className = last.close >= last.open ? 'stat-value up' : 'stat-value down';
+
+            document.getElementById('change').textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+            document.getElementById('change').className = `stat-value ${change >= 0 ? 'up' : 'down'}`;
+
+            const high = Math.max(...data.map(d => d.high));
+            const low = Math.min(...data.map(d => d.low));
+            const volume = data.reduce((sum, d) => sum + d.volume, 0);
+
+            document.getElementById('high').textContent = `$${high.toFixed(2)}`;
+            document.getElementById('low').textContent = `$${low.toFixed(2)}`;
+            document.getElementById('volume').textContent = `${(volume / 1000000).toFixed(2)}M`;
+            document.getElementById('candleCountStat').textContent = data.length;
+        }
+
+        // Theme Management
+        function applyTheme(themeName) {
+            document.body.className = `theme-${themeName}`;
+            currentTheme = themeName;
+
+            // Update color scheme
+            const root = document.documentElement;
+            const style = getComputedStyle(root);
+            colorScheme.up = style.getPropertyValue('--up-color').trim();
+            colorScheme.down = style.getPropertyValue('--down-color').trim();
+
+            drawChart();
+        }
+
+        function updateCustomTheme() {
+            const bgPrimary = document.getElementById('bgPrimary').value;
+            const upColor = document.getElementById('upColor').value;
+            const downColor = document.getElementById('downColor').value;
+
+            document.getElementById('bgPrimaryText').value = bgPrimary;
+            document.getElementById('upColorText').value = upColor;
+            document.getElementById('downColorText').value = downColor;
+
+            const root = document.documentElement;
+            root.style.setProperty('--bg-primary', bgPrimary);
+            root.style.setProperty('--up-color', upColor);
+            root.style.setProperty('--down-color', downColor);
+
+            colorScheme.up = upColor;
+            colorScheme.down = downColor;
+
+            drawChart();
+        }
+
+        function saveCustomTheme() {
+            const customTheme = {
+                bgPrimary: document.getElementById('bgPrimary').value,
+                upColor: document.getElementById('upColor').value,
+                downColor: document.getElementById('downColor').value
+            };
+            localStorage.setItem('chartxpert_custom_theme', JSON.stringify(customTheme));
+            alert('✅ تم حفظ الثيم المخصص!');
+        }
+
+        // Alerts System
+        function addAlert() {
+            const price = parseFloat(document.getElementById('alertPrice').value);
+            const type = document.getElementById('alertType').value;
+
+            if (!price || isNaN(price)) {
+                alert('❌ الرجاء إدخال سعر صحيح');
+                return;
+            }
+
+            const alert = {
+                id: Date.now(),
+                price,
+                type,
+                triggered: false
+            };
+
+            alerts.push(alert);
+            renderAlerts();
+            document.getElementById('alertPrice').value = '';
+        }
+
+        function renderAlerts() {
+            const container = document.getElementById('alertsList');
+            container.innerHTML = '';
+
+            alerts.forEach(alert => {
+                const div = document.createElement('div');
+                div.className = `alert-item ${alert.triggered ? 'triggered' : ''}`;
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${alert.type === 'above' ? '⬆️ أعلى من' : '⬇️ أقل من'}</strong>
+                            <div style="font-size: 1.2rem; margin-top: 5px;">$${alert.price.toFixed(2)}</div>
+                            ${alert.triggered ? '<div style="color: var(--up-color); margin-top: 5px;">✅ تم التفعيل!</div>' : ''}
+                        </div>
+                        <button onclick="removeAlert(${alert.id})" class="danger" style="padding: 5px 10px; font-size: 0.8rem;">حذف</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function removeAlert(id) {
+            alerts = alerts.filter(a => a.id !== id);
+            renderAlerts();
+        }
+
+        function checkAlerts() {
+            if (data.length === 0) return;
+
+            const currentPrice = data[data.length - 1].close;
+
+            alerts.forEach(alert => {
+                if (!alert.triggered) {
+                    if ((alert.type === 'above' && currentPrice >= alert.price) ||
+                        (alert.type === 'below' && currentPrice <= alert.price)) {
+                        alert.triggered = true;
+
+                        // Show notification
+                        if ('Notification' in window && Notification.permission === 'granted') {
+                            new Notification('ChartXpert AI - تنبيه السعر', {
+                                body: `السعر وصل إلى $${alert.price.toFixed(2)}`,
+                                icon: '/favicon.ico'
+                            });
+                        }
+
+                        // Play sound
+                        playAlertSound();
+                    }
+                }
+            });
+
+            renderAlerts();
+        }
+
+        function playAlertSound() {
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBjiO0fPTgjMGHm7A7+OZURE');
+            audio.play().catch(() => {});
+        }
+
+        // Settings Management
+        function saveSettings() {
+            const settingsData = {
+                theme: currentTheme,
+                chartType,
+                colorScheme,
+                settings,
+                alerts
+            };
+            localStorage.setItem('chartxpert_settings', JSON.stringify(settingsData));
+            alert('✅ تم حفظ الإعدادات!');
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('chartxpert_settings');
+            if (saved) {
+                try {
+                    const settingsData = JSON.parse(saved);
+                    if (settingsData.theme) applyTheme(settingsData.theme);
+                    if (settingsData.chartType) chartType = settingsData.chartType;
+                    if (settingsData.colorScheme) colorScheme = settingsData.colorScheme;
+                    if (settingsData.settings) settings = settingsData.settings;
+                    if (settingsData.alerts) {
+                        alerts = settingsData.alerts;
+                        renderAlerts();
+                    }
+                    updateSettingsUI();
+                    console.log('✅ تم تحميل الإعدادات المحفوظة');
+                } catch (e) {
+                    console.error('خطأ في تحميل الإعدادات:', e);
+                }
+            }
+
+            // Load custom theme
+            const customTheme = localStorage.getItem('chartxpert_custom_theme');
+            if (customTheme) {
+                try {
+                    const theme = JSON.parse(customTheme);
+                    document.getElementById('bgPrimary').value = theme.bgPrimary;
+                    document.getElementById('upColor').value = theme.upColor;
+                    document.getElementById('downColor').value = theme.downColor;
+                } catch (e) {}
+            }
+        }
+
+        function resetSettings() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع الإعدادات؟')) {
+                localStorage.removeItem('chartxpert_settings');
+                localStorage.removeItem('chartxpert_custom_theme');
+                location.reload();
+            }
+        }
+
+        function updateSettings() {
+            settings.showGrid = document.getElementById('showGrid').checked;
+            settings.showVolume = document.getElementById('showVolume').checked;
+            settings.smoothRendering = document.getElementById('smoothRendering').checked;
+            settings.visibleCandles = parseInt(document.getElementById('visibleCandles').value);
+            document.getElementById('visibleCandlesValue').textContent = settings.visibleCandles;
+            drawChart();
+        }
+
+        function updateSettingsUI() {
+            document.getElementById('showGrid').checked = settings.showGrid;
+            document.getElementById('showVolume').checked = settings.showVolume;
+            document.getElementById('smoothRendering').checked = settings.smoothRendering;
+            document.getElementById('visibleCandles').value = settings.visibleCandles;
+            document.getElementById('visibleCandlesValue').textContent = settings.visibleCandles;
+        }
+
+        // UI Functions
+        function toggleFullscreen() {
+            const container = document.getElementById('mainContainer');
+
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().catch(err => {
+                    alert(`خطأ في ملء الشاشة: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function togglePanel() {
+            const panel = document.getElementById('sidePanel');
+            panel.classList.toggle('collapsed');
+            setTimeout(resizeCanvas, 300);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('themesPanel').style.display = tab === 'themes' ? 'block' : 'none';
+            document.getElementById('alertsPanel').style.display = tab === 'alerts' ? 'block' : 'none';
+            document.getElementById('settingsPanel').style.display = tab === 'settings' ? 'block' : 'none';
+        }
+
+        // Chart Controls
+        function changeChartType() {
+            chartType = document.getElementById('chartType').value;
+            drawChart();
+        }
+
+        function changeTimeframe() {
+            const timeframe = document.getElementById('timeframe').value;
+            document.getElementById('timeframeStat').textContent = timeframe;
+            document.getElementById('statusText').textContent = `${timeframe} - مباشر`;
+        }
+
+        function changeSymbol() {
+            const symbol = document.getElementById('symbol').value;
+            document.getElementById('symbolStat').textContent = symbol.replace('USDT', '/USDT');
+            generateData(parseInt(document.getElementById('candleCount').value), symbol);
+        }
+
+        function addNewCandle() {
+            if (data.length === 0) {
+                generateData(50);
+                return;
+            }
+
+            const last = data[data.length - 1];
+            const change = (Math.random() - 0.5) * last.close * 0.01;
+            const price = last.close + change;
+
+            const open = last.close;
+            const close = price;
+            const high = Math.max(open, close) + Math.random() * last.close * 0.005;
+            const low = Math.min(open, close) - Math.random() * last.close * 0.005;
+            const volume = Math.random() * 2000000 + 500000;
+
+            data.push({
+                timestamp: last.timestamp + 3600000,
+                open, high, low, close, volume
+            });
+
+            if (data.length > 1000) {
+                data.shift();
+            }
+
+            updateStats();
+            drawChart();
+        }
+
+        function regenerateData() {
+            const count = parseInt(document.getElementById('candleCount').value) || 100;
+            const symbol = document.getElementById('symbol').value;
+            generateData(count, symbol);
+        }
+
+        function clearChart() {
+            data = [];
+            allData = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            updateStats();
+        }
+
+        function updateCandleCount() {
+            regenerateData();
+        }
+
+        function toggleAutoUpdate() {
+            const enabled = document.getElementById('autoUpdate').checked;
+
+            if (enabled) {
+                autoUpdateInterval = setInterval(() => {
+                    addNewCandle();
+                }, 2000);
+            } else {
+                if (autoUpdateInterval) {
+                    clearInterval(autoUpdateInterval);
+                    autoUpdateInterval = null;
+                }
+            }
+        }
+
+        // Replay Mode
+        function toggleReplay() {
+            const btn = document.getElementById('replayBtn');
+
+            if (!replayMode) {
+                // Start replay
+                replayMode = true;
+                replayIndex = 0;
+                btn.textContent = '⏸️ إيقاف Replay';
+                document.getElementById('statusText').textContent = 'وضع Replay';
+
+                const tempData = [...data];
+                data = [tempData[0]];
+
+                replayInterval = setInterval(() => {
+                    if (replayIndex < tempData.length - 1) {
+                        replayIndex++;
+                        data.push(tempData[replayIndex]);
+                        updateStats();
+                        drawChart();
+                    } else {
+                        toggleReplay(); // Stop when done
+                    }
+                }, 100);
+            } else {
+                // Stop replay
+                replayMode = false;
+                btn.textContent = '▶️ Replay';
+                document.getElementById('statusText').textContent = 'مباشر';
+
+                if (replayInterval) {
+                    clearInterval(replayInterval);
+                    replayInterval = null;
+                }
+            }
+        }
+
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+
+        console.log('✅ ChartXpert AI Pro initialized successfully!');
+        console.log('📊 Features: Themes, Alerts, Settings, Replay Mode, Performance Optimized');
+    </script>
+</body>
+</html>
