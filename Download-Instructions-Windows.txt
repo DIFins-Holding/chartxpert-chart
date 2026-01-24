@@ -1,0 +1,111 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║     📥 ChartXpert AI - Download for Windows                 ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+QUICK DOWNLOAD - 3 STEPS:
+══════════════════════════════════════════════════════════════
+
+1. Open your browser and go to:
+
+   https://github.com/DIFins-Holding/chartxpert-chart
+
+2. Click the green "Code" button
+
+3. Click "Download ZIP"
+
+4. Extract the ZIP file to your Desktop
+
+5. Open the folder "chartxpert-chart"
+
+6. Go to "test" folder
+
+7. Double-click "demo-live.html"
+
+   🎉 Done! The demo will open!
+
+══════════════════════════════════════════════════════════════
+
+ALTERNATIVE - Using Git:
+══════════════════════════════════════════════════════════════
+
+If you have Git installed:
+
+1. Open Command Prompt or PowerShell
+
+2. Run these commands:
+
+   cd %USERPROFILE%\Desktop
+   git clone https://github.com/DIFins-Holding/chartxpert-chart.git
+   cd chartxpert-chart
+   start test\demo-live.html
+
+══════════════════════════════════════════════════════════════
+
+INSTALL GIT (if needed):
+══════════════════════════════════════════════════════════════
+
+Download from:
+https://git-scm.com/download/win
+
+Install with default settings.
+
+══════════════════════════════════════════════════════════════
+
+DIRECT LINK TO DOWNLOAD ZIP:
+══════════════════════════════════════════════════════════════
+
+https://github.com/DIFins-Holding/chartxpert-chart/archive/refs/heads/claude/chartxpert-charting-library-m2Kwl.zip
+
+══════════════════════════════════════════════════════════════
+
+After downloading, you'll have:
+══════════════════════════════════════════════════════════════
+
+Desktop\chartxpert-chart\
+  ├── test\
+  │   ├── demo-live.html      ← Double-click this!
+  │   ├── demo.html
+  │   └── standalone.html
+  │
+  ├── open-demo.bat           ← Or double-click this
+  ├── start-server.bat
+  ├── sync-github.bat
+  │
+  ├── README.md
+  ├── WINDOWS-GUIDE.md
+  └── ... (other files)
+
+══════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+══════════════════════════════════════════════════════════════
+
+Can't access WSL path?
+  → Download from GitHub instead (method above)
+
+ZIP file won't extract?
+  → Right-click → Extract All
+  → Or use 7-Zip
+
+Demo won't open?
+  → Make sure you're in the "test" folder
+  → File is named: demo-live.html
+
+══════════════════════════════════════════════════════════════
+
+Need help?
+══════════════════════════════════════════════════════════════
+
+Documentation:
+- README.md
+- WINDOWS-GUIDE.md
+- QUICK-START-WINDOWS.txt
+
+══════════════════════════════════════════════════════════════
+
+Created: 2024-01-24
+Project: ChartXpert AI
+
+Happy Coding! 🚀
