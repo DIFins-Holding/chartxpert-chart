@@ -1,0 +1,146 @@
+================================================================
+    ChartXpert AI - Quick Start Guide for Windows
+================================================================
+
+CURRENT LOCATION:
+  This project is in WSL (Windows Subsystem for Linux)
+  Path: /home/user/chartxpert-chart
+
+================================================================
+  METHOD 1: Copy to Windows Desktop (RECOMMENDED)
+================================================================
+
+1. Open Command Prompt or PowerShell as Administrator
+
+2. Create a folder on your Desktop:
+   mkdir "%USERPROFILE%\Desktop\ChartXpert"
+
+3. Copy files from WSL to Windows:
+   From PowerShell:
+   wsl cp -r /home/user/chartxpert-chart/* `
+   "$env:USERPROFILE\Desktop\ChartXpert\"
+
+4. Navigate to the folder:
+   cd "%USERPROFILE%\Desktop\ChartXpert"
+
+5. Double-click on: open-demo.bat
+   OR
+   Open: test\demo-live.html
+
+================================================================
+  METHOD 2: Access via WSL Network Path
+================================================================
+
+1. Open File Explorer (Win + E)
+
+2. In the address bar, type:
+   \\wsl$\Ubuntu\home\user\chartxpert-chart
+
+3. Press Enter
+
+4. Navigate to: test\demo-live.html
+
+5. Double-click to open in browser
+
+================================================================
+  METHOD 3: Use WSL Terminal
+================================================================
+
+1. Open Windows Terminal or PowerShell
+
+2. Type: wsl
+
+3. Navigate to project:
+   cd /home/user/chartxpert-chart
+
+4. Start server:
+   python3 -m http.server 8080
+
+5. Open browser and go to:
+   http://localhost:8080/test/demo-live.html
+
+================================================================
+  BATCH FILES CREATED FOR YOU:
+================================================================
+
+  open-demo.bat         -> Opens demo in browser
+  start-server.bat      -> Starts Python HTTP server
+  sync-github.bat       -> Sync with GitHub (interactive)
+
+Double-click any of these to run!
+
+================================================================
+  QUICK COMMANDS (in project folder):
+================================================================
+
+Open demo:
+  start test\demo-live.html
+
+Start server:
+  python -m http.server 8080
+
+Git status:
+  git status
+
+Pull from GitHub:
+  git pull origin claude/chartxpert-charting-library-m2Kwl
+
+Push to GitHub:
+  git add .
+  git commit -m "Your message"
+  git push origin claude/chartxpert-charting-library-m2Kwl
+
+================================================================
+  TROUBLESHOOTING:
+================================================================
+
+Can't find the files?
+  -> Use method 2 (WSL network path)
+
+Python not found?
+  -> Install from: https://www.python.org/downloads/
+
+Git not found?
+  -> Install from: https://git-scm.com/download/win
+
+Server won't start?
+  -> Try a different port: python -m http.server 8081
+
+================================================================
+  RECOMMENDED TOOLS FOR WINDOWS:
+================================================================
+
+1. Windows Terminal
+   -> Better terminal experience
+   -> Install from Microsoft Store
+
+2. VS Code
+   -> Best editor with WSL integration
+   -> https://code.visualstudio.com/
+
+3. Git for Windows
+   -> Git Bash + Git GUI
+   -> https://git-scm.com/download/win
+
+================================================================
+
+For detailed instructions, see: WINDOWS-GUIDE.md
+
+================================================================
+                    NEED HELP?
+================================================================
+
+Documentation:
+  - README.md          (Main documentation)
+  - WINDOWS-GUIDE.md   (Windows-specific guide)
+  - TESTING.md         (Testing guide)
+
+GitHub:
+  https://github.com/DIFins-Holding/chartxpert-chart
+
+================================================================
+
+Created: 2024-01-24
+Status: Ready to use!
+
+Happy Coding! 🚀

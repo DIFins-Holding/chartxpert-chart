@@ -1,0 +1,98 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          📊 ChartXpert AI - Windows Users START HERE        ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+Hello! You're using Windows and trying to access a WSL project.
+
+══════════════════════════════════════════════════════════════
+
+⚡ FASTEST WAY TO GET STARTED (3 Steps):
+══════════════════════════════════════════════════════════════
+
+1. Open File Explorer (Windows Key + E)
+
+2. Paste this in the address bar and press Enter:
+
+   \\wsl$\Ubuntu\home\user\chartxpert-chart
+
+3. Navigate to "test" folder and double-click:
+
+   demo-live.html
+
+   🎉 The demo will open in your browser!
+
+══════════════════════════════════════════════════════════════
+
+📦 ALTERNATIVE: Copy to Windows Desktop
+══════════════════════════════════════════════════════════════
+
+Option A - Using PowerShell (Recommended):
+
+1. Right-click on Copy-To-Windows.ps1
+2. Select "Run with PowerShell"
+3. Follow the prompts
+
+Option B - Manual Copy:
+
+1. Open File Explorer
+2. Navigate to: \\wsl$\Ubuntu\home\user\chartxpert-chart
+3. Copy all files
+4. Paste on your Desktop in a new folder
+
+══════════════════════════════════════════════════════════════
+
+🚀 BATCH FILES (Double-click to run):
+══════════════════════════════════════════════════════════════
+
+  open-demo.bat         Opens the demo in your browser
+  start-server.bat      Starts a local web server
+  sync-github.bat       Sync with GitHub (interactive menu)
+
+══════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+══════════════════════════════════════════════════════════════
+
+  QUICK-START-WINDOWS.txt    Quick reference guide
+  WINDOWS-GUIDE.md           Complete Windows guide
+  README.md                  Main documentation
+
+══════════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING:
+══════════════════════════════════════════════════════════════
+
+Can't access \\wsl$ path?
+  → WSL might not be running
+  → Open PowerShell and type: wsl
+  → Then try again
+
+Want to work directly in Windows?
+  → Use the Copy-To-Windows.ps1 script
+  → Or manually copy files to your Desktop
+
+Need help?
+  → Read QUICK-START-WINDOWS.txt
+  → Check WINDOWS-GUIDE.md
+
+══════════════════════════════════════════════════════════════
+
+✨ REMEMBER:
+══════════════════════════════════════════════════════════════
+
+The EASIEST way is:
+1. File Explorer
+2. \\wsl$\Ubuntu\home\user\chartxpert-chart
+3. test\demo-live.html
+4. Double-click!
+
+══════════════════════════════════════════════════════════════
+
+Created: 2024-01-24
+Project: ChartXpert AI - Advanced Charting Library
+
+Happy Coding! 🚀📊
+
+══════════════════════════════════════════════════════════════
