@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChartXpert AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Logo Bar */
+        .logo-bar {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-ai {
+            color: #00d4aa;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        /* Controls */
+        .controls {
+            background: rgba(26, 30, 63, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(42, 46, 95, 0.6);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-width: 70px;
+        }
+
+        select, button, input {
+            padding: 8px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        select, input {
+            background: #2a2e5f;
+            color: #fff;
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        select:hover, input:hover {
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        button.success {
+            background: linear-gradient(135deg, #26a69a 0%, #00796b 100%);
+        }
+
+        button.danger {
+            background: linear-gradient(135deg, #ef5350 0%, #d32f2f 100%);
+        }
+
+        /* Chart Wrapper */
+        .chart-wrapper {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chart-container {
+            flex: 1;
+            position: relative;
+            background: #131722;
+            border-radius: 10px;
+            border: 3px solid #1e222d;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            min-height: 400px;
+        }
+
+        canvas {
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Stats */
+        .stats {
+            background: rgba(26, 30, 63, 0.95);
+            padding: 15px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 12px;
+            background: rgba(42, 46, 95, 0.5);
+            border-radius: 6px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .stat-value.up {
+            color: #00ff9f;
+            text-shadow: 0 0 10px rgba(0, 255, 159, 0.5);
+        }
+
+        .stat-value.down {
+            color: #ff006e;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+        }
+
+        .status-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            background: rgba(0, 255, 159, 0.2);
+            border: 2px solid #00ff9f;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #00ff9f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff9f;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo Bar -->
+        <div class="logo-bar">
+            <div class="logo">
+                <img src="../src/chartxpert-logos/logo.svg" alt="ChartXpert AI" onerror="this.style.display='none'">
+                <span class="logo-text">ChartXpert <span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label>نوع الرسم:</label>
+                <select id="chartType" onchange="changeChartType()">
+                    <option value="candlestick">شموع يابانية</option>
+                    <option value="line">خط</option>
+                    <option value="area">منطقة</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>الألوان:</label>
+                <select id="colorScheme" onchange="changeColors()">
+                    <option value="classic">كلاسيكي (أخضر/أحمر)</option>
+                    <option value="crypto">كريبتو (سماوي/وردي)</option>
+                    <option value="neon">نيون (أخضر فاتح/أحمر فاتح)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <button class="success" onclick="addNewCandle()">+ شمعة جديدة</button>
+                <button onclick="regenerateData()">🔄 توليد بيانات</button>
+                <button class="danger" onclick="clearChart()">🗑️ مسح</button>
+            </div>
+
+            <div class="control-group">
+                <label>عدد الشموع:</label>
+                <input type="number" id="candleCount" value="50" min="10" max="200" step="10">
+                <button onclick="updateCandleCount()">تطبيق</button>
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="autoUpdate" onchange="toggleAutoUpdate()">
+                    تحديث تلقائي
+                </label>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-wrapper">
+            <div id="chart-container">
+                <canvas id="chart"></canvas>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>مباشر</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">الرمز</div>
+                <div class="stat-value">BTC/USDT</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">السعر الحالي</div>
+                <div class="stat-value up" id="currentPrice">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">التغير</div>
+                <div class="stat-value" id="change">+0.00%</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أعلى</div>
+                <div class="stat-value" id="high">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">أقل</div>
+                <div class="stat-value" id="low">$0.00</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">الحجم</div>
+                <div class="stat-value" id="volume">0.00M</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">عدد الشموع</div>
+                <div class="stat-value" id="candleCountStat">0</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ChartXpert AI - Professional Demo
+        // ============================================
+
+        const canvas = document.getElementById('chart');
+        const ctx = canvas.getContext('2d');
+
+        let data = [];
+        let chartType = 'candlestick';
+        let colorScheme = {
+            up: '#26a69a',
+            down: '#ef5350',
+            upBorder: '#26a69a',
+            downBorder: '#ef5350'
+        };
+        let autoUpdateInterval = null;
+
+        // Initialize canvas size
+        function resizeCanvas() {
+            const container = document.getElementById('chart-container');
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            drawChart();
+        }
+
+        // Generate sample data
+        function generateData(count = 50) {
+            data = [];
+            let timestamp = Date.now() - count * 3600000;
+            let price = 30000 + Math.random() * 10000;
+
+            for (let i = 0; i < count; i++) {
+                const change = (Math.random() - 0.5) * 800;
+                price = Math.max(20000, Math.min(50000, price + change));
+
+                const open = price;
+                const close = price + (Math.random() - 0.5) * 500;
+                const high = Math.max(open, close) + Math.random() * 300;
+                const low = Math.min(open, close) - Math.random() * 300;
+                const volume = Math.random() * 2000000 + 500000;
+
+                data.push({ timestamp, open, high, low, close, volume });
+                timestamp += 3600000;
+            }
+
+            updateStats();
+            drawChart();
+        }
+
+        // Update statistics
+        function updateStats() {
+            if (data.length === 0) return;
+
+            const last = data[data.length - 1];
+            const first = data[0];
+            const change = ((last.close - first.close) / first.close) * 100;
+
+            document.getElementById('currentPrice').textContent = `$${last.close.toFixed(2)}`;
+            document.getElementById('currentPrice').className = last.close >= last.open ? 'stat-value up' : 'stat-value down';
+
+            document.getElementById('change').textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
+            document.getElementById('change').className = `stat-value ${change >= 0 ? 'up' : 'down'}`;
+
+            const high = Math.max(...data.map(d => d.high));
+            const low = Math.min(...data.map(d => d.low));
+            const volume = data.reduce((sum, d) => sum + d.volume, 0);
+
+            document.getElementById('high').textContent = `$${high.toFixed(2)}`;
+            document.getElementById('low').textContent = `$${low.toFixed(2)}`;
+            document.getElementById('volume').textContent = `${(volume / 1000000).toFixed(2)}M`;
+            document.getElementById('candleCountStat').textContent = data.length;
+        }
+
+        // Draw chart
+        function drawChart() {
+            if (data.length === 0) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const padding = 60;
+            const chartWidth = canvas.width - padding * 2;
+            const chartHeight = canvas.height - padding * 2;
+
+            const prices = data.flatMap(d => [d.high, d.low]);
+            const minPrice = Math.min(...prices);
+            const maxPrice = Math.max(...prices);
+            const priceRange = maxPrice - minPrice;
+
+            // Draw grid
+            ctx.strokeStyle = '#2a2e2a';
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(canvas.width - padding, y);
+                ctx.stroke();
+
+                const price = maxPrice - (priceRange / 5) * i;
+                ctx.fillStyle = '#888';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'right';
+                ctx.fillText(`$${price.toFixed(0)}`, padding - 10, y + 4);
+            }
+
+            if (chartType === 'candlestick') {
+                drawCandlesticks(padding, chartWidth, chartHeight, minPrice, priceRange);
+            } else if (chartType === 'line') {
+                drawLine(padding, chartWidth, chartHeight, minPrice, priceRange);
+            } else if (chartType === 'area') {
+                drawArea(padding, chartWidth, chartHeight, minPrice, priceRange);
+            }
+        }
+
+        // Draw candlesticks
+        function drawCandlesticks(padding, chartWidth, chartHeight, minPrice, priceRange) {
+            const candleWidth = chartWidth / data.length * 0.7;
+            const spacing = chartWidth / data.length;
+
+            data.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const isUp = candle.close >= candle.open;
+
+                const openY = padding + chartHeight - ((candle.open - minPrice) / priceRange) * chartHeight;
+                const closeY = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+                const highY = padding + chartHeight - ((candle.high - minPrice) / priceRange) * chartHeight;
+                const lowY = padding + chartHeight - ((candle.low - minPrice) / priceRange) * chartHeight;
+
+                ctx.strokeStyle = isUp ? colorScheme.upBorder : colorScheme.downBorder;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x, highY);
+                ctx.lineTo(x, lowY);
+                ctx.stroke();
+
+                const bodyTop = Math.min(openY, closeY);
+                const bodyHeight = Math.abs(closeY - openY) || 1;
+
+                ctx.fillStyle = isUp ? colorScheme.up : colorScheme.down;
+                ctx.fillRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+
+                ctx.strokeStyle = isUp ? colorScheme.upBorder : colorScheme.downBorder;
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+            });
+        }
+
+        // Draw line chart
+        function drawLine(padding, chartWidth, chartHeight, minPrice, priceRange) {
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            const spacing = chartWidth / data.length;
+
+            data.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+        }
+
+        // Draw area chart
+        function drawArea(padding, chartWidth, chartHeight, minPrice, priceRange) {
+            const spacing = chartWidth / data.length;
+
+            const gradient = ctx.createLinearGradient(0, padding, 0, padding + chartHeight);
+            gradient.addColorStop(0, 'rgba(102, 126, 234, 0.6)');
+            gradient.addColorStop(1, 'rgba(102, 126, 234, 0.0)');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+
+            ctx.moveTo(padding, padding + chartHeight);
+
+            data.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+                ctx.lineTo(x, y);
+            });
+
+            const lastX = padding + (data.length - 1) * spacing + spacing / 2;
+            ctx.lineTo(lastX, padding + chartHeight);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            data.forEach((candle, i) => {
+                const x = padding + i * spacing + spacing / 2;
+                const y = padding + chartHeight - ((candle.close - minPrice) / priceRange) * chartHeight;
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+        }
+
+        // Event handlers
+        function changeChartType() {
+            chartType = document.getElementById('chartType').value;
+            drawChart();
+        }
+
+        function changeColors() {
+            const scheme = document.getElementById('colorScheme').value;
+            if (scheme === 'classic') {
+                colorScheme = { up: '#26a69a', down: '#ef5350', upBorder: '#26a69a', downBorder: '#ef5350' };
+            } else if (scheme === 'crypto') {
+                colorScheme = { up: '#00d4aa', down: '#ff006e', upBorder: '#00d4aa', downBorder: '#ff006e' };
+            } else if (scheme === 'neon') {
+                colorScheme = { up: '#00ff9f', down: '#ff0055', upBorder: '#00ff9f', downBorder: '#ff0055' };
+            }
+            drawChart();
+        }
+
+        function addNewCandle() {
+            if (data.length === 0) {
+                generateData(50);
+                return;
+            }
+
+            const last = data[data.length - 1];
+            const change = (Math.random() - 0.5) * 500;
+            const price = last.close + change;
+
+            const open = last.close;
+            const close = price;
+            const high = Math.max(open, close) + Math.random() * 200;
+            const low = Math.min(open, close) - Math.random() * 200;
+            const volume = Math.random() * 2000000 + 500000;
+
+            data.push({
+                timestamp: last.timestamp + 3600000,
+                open,
+                high,
+                low,
+                close,
+                volume
+            });
+
+            if (data.length > 100) {
+                data.shift();
+            }
+
+            updateStats();
+            drawChart();
+        }
+
+        function regenerateData() {
+            const count = parseInt(document.getElementById('candleCount').value) || 50;
+            generateData(count);
+        }
+
+        function clearChart() {
+            data = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            updateStats();
+        }
+
+        function updateCandleCount() {
+            regenerateData();
+        }
+
+        function toggleAutoUpdate() {
+            const enabled = document.getElementById('autoUpdate').checked;
+
+            if (enabled) {
+                autoUpdateInterval = setInterval(() => {
+                    addNewCandle();
+                }, 2000);
+            } else {
+                if (autoUpdateInterval) {
+                    clearInterval(autoUpdateInterval);
+                    autoUpdateInterval = null;
+                }
+            }
+        }
+
+        // Initialize
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        generateData(50);
+
+        console.log('%c ChartXpert AI - Professional Demo ', 'background: #667eea; color: white; font-size: 20px; padding: 10px;');
+        console.log('✅ Chart rendering successfully!');
+        console.log('📊 Total candles:', data.length);
+    </script>
+</body>
+</html>
